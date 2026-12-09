@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 import "./App.css";
+import Admin from "./Admin";
 
-/* ---------- Icônes (SVG simples) ---------- */
+/* ---------- Icônes ---------- */
 const PATHS = {
   home: "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0",
@@ -12,26 +14,62 @@ const PATHS = {
   help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5",
   out: "M9 4H5v16h4M16 8l4 4-4 4M20 12H9",
 };
+
 const Icon = ({ name }) => (
-  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg
+    className="icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d={PATHS[name]} />
   </svg>
 );
+
+/* ---------- Nouveau logo UNI GEST ---------- */
+function Logo({ light = false, onClick }) {
+  return (
+    <button
+      type="button"
+      className={`unigest-logo ${light ? "unigest-logo-light" : ""}`}
+      onClick={onClick}
+      aria-label="UNI GEST - Accueil"
+    >
+      <span className="unigest-logo-symbol">
+        <span>UG</span>
+      </span>
+
+      <span className="unigest-logo-text">
+        <strong>UNI GEST</strong>
+        <small>GESTION DES INSCRIPTIONS</small>
+      </span>
+    </button>
+  );
+}
 
 /* ---------- Pages publiques ---------- */
 function PublicHeader({ go }) {
   return (
     <header className="public-header">
-      <button className="logo" onClick={() => go("home")}>unigest.</button>
+      <Logo onClick={() => go("home")} />
+
       <nav>
         <a href="#home" className="active">Accueil</a>
         <a href="#how">Comment ça marche</a>
         <a href="#help">Assistance</a>
       </nav>
+
       <div className="header-actions">
-        <button className="btn btn-light" onClick={() => go("login")}>Se connecter</button>
-        <button className="btn btn-dark" onClick={() => go("register")}>Créer un compte</button>
+        <button className="btn btn-light" onClick={() => go("login")}>
+          Se connecter
+        </button>
+        <button className="btn btn-dark" onClick={() => go("register")}>
+          Créer un compte
+        </button>
       </div>
     </header>
   );
@@ -43,36 +81,55 @@ function Home({ go }) {
     ["Suivez vos demandes", "Consultez vos inscriptions et leur statut en temps réel depuis votre espace."],
     ["Gardez le contrôle", "Retrouvez vos informations personnelles et vos documents au même endroit."],
   ];
+
   const steps = [
     ["Créez votre compte", "Quelques minutes suffisent."],
     ["Remplissez votre dossier", "Formulaire guidé et pièces jointes."],
     ["Suivez la validation", "Chaque étape est visible dans votre espace."],
   ];
+
   return (
     <div className="page public">
       <PublicHeader go={go} />
+
       <main id="home">
         <section className="hero">
           <h1>Vos inscriptions, simplement.</h1>
-          <p>Déposez vos dossiers, joignez vos documents et suivez chaque étape. Tout est réuni dans un seul espace.</p>
+          <p>
+            Déposez vos dossiers, joignez vos documents et suivez chaque étape.
+            Tout est réuni dans un seul espace.
+          </p>
+
           <div className="hero-actions">
-            <button className="btn btn-dark btn-lg" onClick={() => go("register")}>Commencer mon inscription</button>
-            <a className="btn btn-light btn-lg" href="#how">Découvrir Unigest</a>
+            <button className="btn btn-dark btn-lg" onClick={() => go("register")}>
+              Commencer mon inscription
+            </button>
+            <a className="btn btn-light btn-lg" href="#how">
+              Découvrir Unigest
+            </a>
           </div>
         </section>
 
         <section className="cards-3">
           {features.map(([t, d]) => (
-            <article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>
+            <article className="card" key={t}>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
           ))}
         </section>
 
         <section id="how" className="steps">
           <h2>De l’idée au dossier validé.</h2>
           <p className="muted">Trois étapes pour avancer sereinement.</p>
+
           <ol>
             {steps.map(([t, d], i) => (
-              <li key={t}><span className="step-num">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+              <li key={t}>
+                <span className="step-num">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
             ))}
           </ol>
         </section>
@@ -83,6 +140,7 @@ function Home({ go }) {
           <a href="mailto:assistance@unigest.cm">Contacter l’assistance</a>
         </section>
       </main>
+
       <footer className="public-footer">
         <span>© 2026 Unigest. Tous droits réservés.</span>
         <span>Confidentialité · Conditions d’utilisation · Aide</span>
@@ -91,33 +149,50 @@ function Home({ go }) {
   );
 }
 
-/* ---------- Pages de formulaire (seules, sans barre latérale) ---------- */
+/* ---------- Pages de formulaire ---------- */
 function FormPage({ title, subtitle, onBack, backLabel, children }) {
   return (
     <div className="page form-page">
-      <span className="bubble b1" /><span className="bubble b2" /><span className="bubble b3" />
-      <span className="logo static light form-logo">unigest.</span>
+      <span className="bubble b1" />
+      <span className="bubble b2" />
+      <span className="bubble b3" />
+
+      <div className="form-logo">
+        <Logo light onClick={onBack} />
+      </div>
+
       <section className="form-card">
-        <button className="close" onClick={onBack} aria-label={backLabel} title={backLabel}>×</button>
+        <button className="close" onClick={onBack} aria-label={backLabel} title={backLabel}>
+          ×
+        </button>
+
         <h1>{title}</h1>
         <p className="muted">{subtitle}</p>
+
         {children}
       </section>
     </div>
   );
 }
 
-function Field({ label, type, ...p }) {
+function Field({ label, type = "text", ...p }) {
   const [show, setShow] = useState(false);
   const isPwd = type === "password";
+
   return (
     <label className="field">
       <span>{label}</span>
+
       <div className="input-wrap">
         <input type={isPwd && show ? "text" : type} {...p} />
+
         {isPwd && (
-          <button type="button" className="eye" onClick={() => setShow(!show)}
-            aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}>
+          <button
+            type="button"
+            className="eye"
+            onClick={() => setShow(!show)}
+            aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+          >
             {show ? "Masquer" : "Voir"}
           </button>
         )}
@@ -126,42 +201,89 @@ function Field({ label, type, ...p }) {
   );
 }
 
+/* ---------- Connexion ---------- */
 function Login({ go, onLogin }) {
+  const [role, setRole] = useState("student");
+
   return (
-    <FormPage title="Se connecter" subtitle="Accédez à votre espace étudiant."
-      onBack={() => go("home")} backLabel="Retour à l’accueil"
-      side="Retrouvez votre dossier là où vous l’avez laissé.">
-      <form onSubmit={(e) => { e.preventDefault(); onLogin(); }}>
+    <FormPage
+      title="Se connecter"
+      subtitle="Accédez à votre espace UNI GEST."
+      onBack={() => go("home")}
+      backLabel="Retour à l’accueil"
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onLogin(role);
+        }}
+      >
+        <label className="field">
+          <span>Type de compte</span>
+          <select value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="student">Étudiant</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </label>
+
         <Field label="Adresse e-mail" type="email" required />
         <Field label="Mot de passe" type="password" required />
-        <button className="btn btn-dark btn-block">Se connecter</button>
+
+        <button className="btn btn-dark btn-block">
+          Se connecter
+        </button>
       </form>
-      <p className="alt">Pas encore de compte ? <button className="link" onClick={() => go("register")}>Créer un compte</button></p>
+
+      <p className="alt">
+        Pas encore de compte ?
+        <button type="button" className="link" onClick={() => go("register")}>
+          Créer un compte
+        </button>
+      </p>
     </FormPage>
   );
 }
 
+/* ---------- Inscription au compte ---------- */
 function Register({ go, onLogin }) {
   return (
-    <FormPage title="Créer un compte" subtitle="Quelques informations suffisent pour commencer."
-      onBack={() => go("home")} backLabel="Retour à l’accueil"
-      side="Un seul espace pour toutes vos inscriptions.">
+    <FormPage
+      title="Créer un compte"
+      subtitle="Quelques informations suffisent pour commencer."
+      onBack={() => go("home")}
+      backLabel="Retour à l’accueil"
+    >
       <form onSubmit={(e) => { e.preventDefault(); onLogin(); }}>
-        <div className="row"><Field label="Nom" required /><Field label="Prénom" required /></div>
+        <div className="row">
+          <Field label="Nom" required />
+          <Field label="Prénom" required />
+        </div>
+
         <Field label="Adresse e-mail" type="email" required />
         <Field label="Téléphone" type="tel" />
         <Field label="Mot de passe" type="password" required minLength={8} />
-        <label className="check"><input type="checkbox" required />
-          <span>J’accepte les conditions d’utilisation et la politique de confidentialité.</span></label>
+
+        <label className="check">
+          <input type="checkbox" required />
+          <span>
+            J’accepte les conditions d’utilisation et la politique de confidentialité.
+          </span>
+        </label>
+
         <button className="btn btn-dark btn-block">Créer mon compte</button>
       </form>
-      <p className="alt">Déjà inscrit ? <button className="link" onClick={() => go("login")}>Se connecter</button></p>
+
+      <p className="alt">
+        Déjà inscrit ?
+        <button type="button" className="link" onClick={() => go("login")}>
+          Se connecter
+        </button>
+      </p>
     </FormPage>
   );
 }
 
-
-
+/* ---------- Inscription étudiant ---------- */
 function Enrollment({ go }) {
   const [started, setStarted] = useState(false);
 
@@ -216,6 +338,7 @@ function Enrollment({ go }) {
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
+
     if (file) {
       setFormData({
         ...formData,
@@ -225,10 +348,7 @@ function Enrollment({ go }) {
   };
 
   const saveDraft = () => {
-    localStorage.setItem(
-      "unigest-draft",
-      JSON.stringify({ formData, step })
-    );
+    localStorage.setItem("unigest-draft", JSON.stringify({ formData, step }));
     alert("Votre inscription a été enregistrée comme brouillon.");
   };
 
@@ -238,6 +358,7 @@ function Enrollment({ go }) {
         "nom", "prenom", "dateNaissance",
         "lieuNaissance", "telephone", "email"
       ];
+
       if (required.some((key) => !formData[key].trim())) {
         alert("Veuillez remplir toutes les informations personnelles.");
         return;
@@ -287,7 +408,6 @@ function Enrollment({ go }) {
     ["Photo d'identité", formData.photo],
   ];
 
-  // PAGE DE PRÉSENTATION AVANT LE FORMULAIRE
   if (!started) {
     return (
       <div className="page form-page preparation-wrapper">
@@ -295,7 +415,9 @@ function Enrollment({ go }) {
         <span className="bubble b2" />
         <span className="bubble b3" />
 
-        <span className="logo static light form-logo">unigest.</span>
+        <div className="form-logo">
+          <Logo light onClick={() => go("dashboard")} />
+        </div>
 
         <section className="preparation-container">
           <button
@@ -344,10 +466,7 @@ function Enrollment({ go }) {
             </p>
           </div>
 
-          <button
-            className="btn btn-dark btn-block"
-            onClick={() => setStarted(true)}
-          >
+          <button className="btn btn-dark btn-block" onClick={() => setStarted(true)}>
             Commencer mon inscription
           </button>
 
@@ -362,7 +481,6 @@ function Enrollment({ go }) {
     );
   }
 
-  // FORMULAIRE D'INSCRIPTION
   return (
     <FormPage
       title={`Étape ${step} : ${etapes[step - 1]}`}
@@ -371,7 +489,6 @@ function Enrollment({ go }) {
       backLabel="Retour à la présentation"
     >
       <div className="enrollment-container">
-
         <div className="enrollment-progress">
           <div className="enrollment-progress-heading">
             <strong>Étape {step} sur 5</strong>
@@ -467,7 +584,12 @@ function Enrollment({ go }) {
                 ].map(([name, label]) => (
                   <label className="field file-field" key={name}>
                     <span>{label}</span>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={handleFileChange} name={name} />
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      onChange={handleFileChange}
+                      name={name}
+                    />
                     {formData[name] && <small>Fichier sélectionné : {formData[name]}</small>}
                   </label>
                 ))}
@@ -538,24 +660,33 @@ function Enrollment({ go }) {
   );
 }
 
-
-
+/* ---------- Modification du profil ---------- */
 function ProfileEdit({ go }) {
   return (
-    <FormPage title="Modifier mon profil" subtitle="Vos informations restent privées."
-      onBack={() => go("profile")} backLabel="Retour au profil"
-      side="Gardez vos informations à jour.">
+    <FormPage
+      title="Modifier mon profil"
+      subtitle="Vos informations restent privées."
+      onBack={() => go("profile")}
+      backLabel="Retour au profil"
+    >
       <form onSubmit={(e) => { e.preventDefault(); go("profile"); }}>
-        <div className="row"><Field label="Nom" defaultValue="Mbarga" /><Field label="Prénom" defaultValue="Aline" /></div>
+        <div className="row">
+          <Field label="Nom" defaultValue="Mbarga" />
+          <Field label="Prénom" defaultValue="Aline" />
+        </div>
+
         <Field label="Adresse e-mail" type="email" defaultValue="aline@exemple.cm" />
         <Field label="Téléphone" type="tel" defaultValue="+237 6 00 00 00 00" />
-        <button className="btn btn-dark btn-block">Enregistrer les modifications</button>
+
+        <button className="btn btn-dark btn-block">
+          Enregistrer les modifications
+        </button>
       </form>
     </FormPage>
   );
 }
 
-/* ---------- Espace étudiant (avec barre latérale) ---------- */
+/* ---------- Menu étudiant ---------- */
 const MENU = [
   ["dashboard", "Tableau de bord", "home"],
   ["profile", "Mon profil", "user"],
@@ -566,7 +697,7 @@ const MENU = [
   ["support", "Aide et assistance", "help"],
 ];
 
-
+/* ---------- Tableau de bord étudiant ---------- */
 function Dashboard({ go, profile, dossier }) {
   const documents = dossier
     ? [
@@ -624,9 +755,7 @@ function Dashboard({ go, profile, dossier }) {
         <div>
           <p className="eyebrow">ESPACE ÉTUDIANT</p>
           <h1>Bonjour {profile.prenom || "Étudiant"} !</h1>
-          <p className="muted">
-            Bienvenue dans votre espace personnel UNI GEST.
-          </p>
+          <p className="muted">Bienvenue dans votre espace personnel UNI GEST.</p>
         </div>
       </div>
 
@@ -640,6 +769,7 @@ function Dashboard({ go, profile, dossier }) {
               : "Vous n'avez pas encore envoyé votre dossier d'inscription."}
           </p>
         </div>
+
         <span className={`status-pill ${dossier ? "status-valid" : "status-pending"}`}>
           {statut}
         </span>
@@ -674,6 +804,7 @@ function Dashboard({ go, profile, dossier }) {
               : "Complétez votre formulaire et ajoutez vos pièces justificatives."}
           </p>
         </div>
+
         <button className="btn btn-dark" onClick={() => go("enroll")}>
           {dossier ? "Reprendre mon inscription" : "Commencer mon inscription"}
         </button>
@@ -683,9 +814,7 @@ function Dashboard({ go, profile, dossier }) {
         <div className="card dossier-summary">
           <div>
             <h3>Mon inscription</h3>
-            <p>
-              {dossier.etablissement} · {dossier.filiere} · {dossier.niveau}
-            </p>
+            <p>{dossier.etablissement} · {dossier.filiere} · {dossier.niveau}</p>
           </div>
           <StatusPill status={dossier.statut} />
         </div>
@@ -696,10 +825,9 @@ function Dashboard({ go, profile, dossier }) {
           <div>
             <p className="eyebrow">PROGRESSION</p>
             <h2>Votre dossier étape par étape</h2>
-            <p className="muted">
-              Suivez les différentes étapes de votre inscription.
-            </p>
+            <p className="muted">Suivez les différentes étapes de votre inscription.</p>
           </div>
+
           <span className="steps-count">
             {etapes.filter(e => e.done).length}/{etapes.length}
           </span>
@@ -707,13 +835,11 @@ function Dashboard({ go, profile, dossier }) {
 
         <div className="timeline dashboard-timeline">
           {etapes.map((etape, index) => (
-            <div
-              className={`timeline-item ${etape.done ? "done" : ""}`}
-              key={etape.titre}
-            >
+            <div className={`timeline-item ${etape.done ? "done" : ""}`} key={etape.titre}>
               <span className="timeline-dot">
                 {etape.done ? "✓" : index + 1}
               </span>
+
               <div>
                 <strong>{etape.titre}</strong>
                 <p>{etape.description}</p>
@@ -726,9 +852,8 @@ function Dashboard({ go, profile, dossier }) {
   );
 }
 
-
-
-function Profile({ go }) {
+/* ---------- Profil étudiant ---------- */
+function Profile() {
   const [editing, setEditing] = useState(false);
 
   const [profile, setProfile] = useState({
@@ -742,10 +867,7 @@ function Profile({ go }) {
   const [form, setForm] = useState(profile);
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleCancel = () => {
@@ -765,19 +887,14 @@ function Profile({ go }) {
         <div>
           <p className="eyebrow">ESPACE ÉTUDIANT</p>
           <h1>Mon profil</h1>
-          <p className="muted">
-            Consultez et gérez vos informations personnelles.
-          </p>
+          <p className="muted">Consultez et gérez vos informations personnelles.</p>
         </div>
 
         {!editing && (
-          <button
-            className="btn btn-dark"
-            onClick={() => {
-              setForm(profile);
-              setEditing(true);
-            }}
-          >
+          <button className="btn btn-dark" onClick={() => {
+            setForm(profile);
+            setEditing(true);
+          }}>
             Modifier mon profil
           </button>
         )}
@@ -787,10 +904,9 @@ function Profile({ go }) {
         <div className="profile-information-heading">
           <div>
             <h2>Informations personnelles</h2>
-            <p className="muted">
-              Vos informations d'identification et de contact.
-            </p>
+            <p className="muted">Vos informations d'identification et de contact.</p>
           </div>
+
           <span className="avatar xl">
             {profile.prenom.charAt(0)}{profile.nom.charAt(0)}
           </span>
@@ -801,64 +917,32 @@ function Profile({ go }) {
             <div className="profile-form-grid">
               <label className="field">
                 <span>Matricule</span>
-                <input
-                  type="text"
-                  value={form.matricule}
-                  readOnly
-                />
+                <input type="text" value={form.matricule} readOnly />
               </label>
 
               <label className="field">
                 <span>Nom</span>
-                <input
-                  type="text"
-                  name="nom"
-                  value={form.nom}
-                  onChange={handleChange}
-                  required
-                />
+                <input type="text" name="nom" value={form.nom} onChange={handleChange} required />
               </label>
 
               <label className="field">
                 <span>Prénom</span>
-                <input
-                  type="text"
-                  name="prenom"
-                  value={form.prenom}
-                  onChange={handleChange}
-                  required
-                />
+                <input type="text" name="prenom" value={form.prenom} onChange={handleChange} required />
               </label>
 
               <label className="field">
                 <span>Téléphone</span>
-                <input
-                  type="tel"
-                  name="telephone"
-                  value={form.telephone}
-                  onChange={handleChange}
-                  required
-                />
+                <input type="tel" name="telephone" value={form.telephone} onChange={handleChange} required />
               </label>
 
               <label className="field profile-email">
                 <span>Adresse e-mail</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  required
-                />
+                <input type="email" name="email" value={form.email} onChange={handleChange} required />
               </label>
             </div>
 
             <div className="profile-actions">
-              <button
-                type="button"
-                className="btn btn-light"
-                onClick={handleCancel}
-              >
+              <button type="button" className="btn btn-light" onClick={handleCancel}>
                 Annuler
               </button>
 
@@ -870,40 +954,25 @@ function Profile({ go }) {
         ) : (
           <>
             <div className="profile-details">
-              <div>
-                <span>Matricule</span>
-                <strong>{profile.matricule}</strong>
-              </div>
-
-              <div>
-                <span>Nom</span>
-                <strong>{profile.nom}</strong>
-              </div>
-
-              <div>
-                <span>Prénom</span>
-                <strong>{profile.prenom}</strong>
-              </div>
-
-              <div>
-                <span>Téléphone</span>
-                <strong>{profile.telephone}</strong>
-              </div>
-
-              <div>
-                <span>Adresse e-mail</span>
-                <strong>{profile.email}</strong>
-              </div>
+              {[
+                ["Matricule", profile.matricule],
+                ["Nom", profile.nom],
+                ["Prénom", profile.prenom],
+                ["Téléphone", profile.telephone],
+                ["Adresse e-mail", profile.email],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </div>
+              ))}
             </div>
 
             <div className="profile-actions">
-              <button
-                className="btn btn-dark"
-                onClick={() => {
-                  setForm(profile);
-                  setEditing(true);
-                }}
-              >
+              <button className="btn btn-dark" onClick={() => {
+                setForm(profile);
+                setEditing(true);
+              }}>
                 Modifier mon profil
               </button>
             </div>
@@ -914,6 +983,7 @@ function Profile({ go }) {
   );
 }
 
+/* ---------- Documents étudiant ---------- */
 function Documents({ go }) {
   const typesDocuments = [
     "Acte de naissance",
@@ -948,12 +1018,7 @@ function Documents({ go }) {
     setDocuments((previous) =>
       previous.map((doc) =>
         doc.type === selectedType
-          ? {
-              ...doc,
-              fichier: selectedFile,
-              statut: "Déposé",
-              date,
-            }
+          ? { ...doc, fichier: selectedFile, statut: "Déposé", date }
           : doc
       )
     );
@@ -963,36 +1028,28 @@ function Documents({ go }) {
     alert("Votre document a été ajouté avec succès.");
   };
 
-const handleReplaceDocument = (e, docId) => {
-  const file = e.target.files[0];
+  const handleReplaceDocument = (e, docId) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-  if (!file) return;
+    setDocuments((previous) =>
+      previous.map((doc) =>
+        doc.id === docId
+          ? {
+              ...doc,
+              fichier: file,
+              statut: "Déposé",
+              date: new Date().toLocaleDateString("fr-FR"),
+            }
+          : doc
+      )
+    );
 
-  setDocuments((previous) =>
-    previous.map((doc) =>
-      doc.id === docId
-        ? {
-            ...doc,
-            fichier: file,
-            statut: "Déposé",
-            date: new Date().toLocaleDateString("fr-FR"),
-          }
-        : doc
-    )
-  );
-};
-
-
-  const consulterDocument = (doc) => {
-    if (doc.fichier) {
-      const url = URL.createObjectURL(doc.fichier);
-      window.open(url, "_blank");
-    }
+    e.target.value = "";
   };
 
   return (
     <div className="documents-page">
-
       <div className="page-heading">
         <div>
           <p className="eyebrow">ESPACE ÉTUDIANT</p>
@@ -1003,7 +1060,6 @@ const handleReplaceDocument = (e, docId) => {
         </div>
       </div>
 
-      {/* AJOUTER DES DOCUMENTS */}
       <section className="card add-documents-section">
         <div className="documents-section-heading">
           <div>
@@ -1017,13 +1073,9 @@ const handleReplaceDocument = (e, docId) => {
 
         <form onSubmit={handleAddDocument}>
           <div className="add-document-fields">
-
             <label className="field">
               <span>Type de document</span>
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-              >
+              <select value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
                 {typesDocuments.map((type) => (
                   <option key={type} value={type}>{type}</option>
                 ))}
@@ -1038,13 +1090,10 @@ const handleReplaceDocument = (e, docId) => {
                 onChange={(e) => setSelectedFile(e.target.files[0] || null)}
               />
             </label>
-
           </div>
 
           {selectedFile && (
-            <p className="selected-file">
-              Fichier sélectionné : {selectedFile.name}
-            </p>
+            <p className="selected-file">Fichier sélectionné : {selectedFile.name}</p>
           )}
 
           <button type="submit" className="btn btn-dark">
@@ -1053,7 +1102,6 @@ const handleReplaceDocument = (e, docId) => {
         </form>
       </section>
 
-      {/* TABLEAU DES DOCUMENTS */}
       <section className="card dossier-documents-section">
         <div className="documents-section-heading">
           <div>
@@ -1096,46 +1144,26 @@ const handleReplaceDocument = (e, docId) => {
                   <td>{doc.type}</td>
 
                   <td>
-                    <span className={`document-status ${
-                      doc.fichier ? "document-deposited" : "document-missing"
-                    }`}>
+                    <span className={`document-status ${doc.fichier ? "document-deposited" : "document-missing"}`}>
                       {doc.statut}
                     </span>
                   </td>
 
                   <td>{doc.date}</td>
 
-                  
-<td>
-  <div className="document-actions">
-
-    {doc.fichier ? (
-      <>
-        <label className="document-action replace-action">
-          Remplacer le fichier
-          <input
-            type="file"
-            accept=".pdf,.jpg,.jpeg,.png"
-            hidden
-            onChange={(e) => handleReplaceDocument(e, doc.id)}
-          />
-        </label>
-      </>
-    ) : (
-      <label className="document-action deposit-action">
-        Déposer le fichier
-        <input
-          type="file"
-          accept=".pdf,.jpg,.jpeg,.png"
-          hidden
-          onChange={(e) => handleReplaceDocument(e, doc.id)}
-        />
-      </label>
-    )}
-
-  </div>
-</td>
-
+                  <td>
+                    <div className="document-actions">
+                      <label className={`document-action ${doc.fichier ? "replace-action" : "deposit-action"}`}>
+                        {doc.fichier ? "Remplacer le fichier" : "Déposer le fichier"}
+                        <input
+                          type="file"
+                          accept=".pdf,.jpg,.jpeg,.png"
+                          hidden
+                          onChange={(e) => handleReplaceDocument(e, doc.id)}
+                        />
+                      </label>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -1147,69 +1175,141 @@ const handleReplaceDocument = (e, docId) => {
             {documents.filter((doc) => doc.fichier).length} document(s) sur 4 ajouté(s).
           </p>
 
-          <button
-            className="btn btn-dark"
-            onClick={() => go("tracking")}
-          >
+          <button className="btn btn-dark" onClick={() => go("tracking")}>
             Consulter mon dossier
           </button>
         </div>
       </section>
-
     </div>
   );
 }
 
-
+/* ---------- Pages simples ---------- */
 function Simple({ title, text, action }) {
-  return (<><h1>{title}</h1><p className="muted">{text}</p><div className="card empty">{action}</div></>);
+  return (
+    <>
+      <h1>{title}</h1>
+      <p className="muted">{text}</p>
+      <div className="card empty">{action}</div>
+    </>
+  );
 }
 
+/* ---------- Espace étudiant ---------- */
 function Student({ page, go, onLogout }) {
   const view = {
-    dashboard: <Dashboard
-  go={go}
-  profile={{ prenom: "Aline" }}
-  dossier={null}
-/>,
-    profile: <Profile go={go} />,
+    dashboard: (
+      <Dashboard
+        go={go}
+        profile={{ prenom: "Aline" }}
+        dossier={null}
+      />
+    ),
+
+    profile: <Profile />,
     documents: <Documents go={go} />,
-    tracking: <Simple title="Suivi du dossier" text="L’état et l’historique de vos demandes." action={<p>Votre dossier est en attente de validation.</p>} />,
-    notifications: <Simple title="Notifications" text="Messages de l’administration." action={<p>Bienvenue sur Unigest.</p>} />,
-    support: <Simple title="Aide et assistance" text="Une question ? Écrivez-nous." action={<a className="btn btn-dark" href="mailto:assistance@unigest.cm">Contacter l’assistance</a>} />,
+
+    tracking: (
+      <Simple
+        title="Suivi du dossier"
+        text="L’état et l’historique de vos demandes."
+        action={<p>Votre dossier est en attente de validation.</p>}
+      />
+    ),
+
+    notifications: (
+      <Simple
+        title="Notifications"
+        text="Messages de l’administration."
+        action={<p>Bienvenue sur Unigest.</p>}
+      />
+    ),
+
+    support: (
+      <Simple
+        title="Aide et assistance"
+        text="Une question ? Écrivez-nous."
+        action={
+          <a className="btn btn-dark" href="mailto:assistance@unigest.cm">
+            Contacter l’assistance
+          </a>
+        }
+      />
+    ),
   }[page];
+
   return (
     <div className="dashboard-layout">
       <aside className="sidebar">
-        <span className="logo static light">unigest.</span>
-        <div className="me"><span className="avatar">AM</span><div><strong>Aline Mbarga</strong><small>Étudiante</small></div></div>
+        <Logo light onClick={() => go("dashboard")} />
+
+        <div className="me">
+          <span className="avatar">AM</span>
+          <div>
+            <strong>Aline Mbarga</strong>
+            <small>Étudiante</small>
+          </div>
+        </div>
+
         <nav>
           {MENU.map(([key, label, icon]) => (
-            <button key={key} className={page === key ? "on" : ""} onClick={() => go(key)}>
-              <Icon name={icon} />{label}
+            <button
+              key={key}
+              className={page === key ? "on" : ""}
+              onClick={() => go(key)}
+            >
+              <Icon name={icon} />
+              {label}
             </button>
           ))}
         </nav>
-        <button className="logout" onClick={onLogout}><Icon name="out" />Se déconnecter</button>
+
+        <button className="logout" onClick={onLogout}>
+          <Icon name="out" />
+          Se déconnecter
+        </button>
       </aside>
+
       <main className="main-content">{view}</main>
     </div>
   );
 }
 
-/* ---------- Application ---------- */
+/* ---------- Application principale ---------- */
 export default function App() {
   const [page, setPage] = useState("home");
   const [auth, setAuth] = useState(false);
-  const go = (p) => { setPage(p); window.scrollTo(0, 0); };
-  const login = () => { setAuth(true); go("dashboard"); };
-  const logout = () => { setAuth(false); go("home"); };
+  const [role, setRole] = useState("student");
+
+  const go = (p) => {
+    setPage(p);
+    window.scrollTo(0, 0);
+  };
+
+  const login = (selectedRole = "student") => {
+    setRole(selectedRole);
+    setAuth(true);
+    go(selectedRole === "admin" ? "admin-dashboard" : "dashboard");
+  };
+
+  const logout = () => {
+    setAuth(false);
+    setRole("student");
+    go("home");
+  };
 
   if (page === "home") return <Home go={go} />;
   if (page === "login") return <Login go={go} onLogin={login} />;
-  if (page === "register") return <Register go={go} onLogin={login} />;
+  if (page === "register") return <Register go={go} onLogin={() => login("student")} />;
+
   if (!auth) return <Login go={go} onLogin={login} />;
+
+  if (role === "admin") {
+    return <Admin onLogout={logout} />;
+  }
+
   if (page === "enroll") return <Enrollment go={go} />;
   if (page === "profile-edit") return <ProfileEdit go={go} />;
+
   return <Student page={page} go={go} onLogout={logout} />;
 }

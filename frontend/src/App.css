@@ -1745,3 +1745,112 @@ h1 {
 .replace-action:hover {
   background: #e5d4bd;
 }
+
+/* ---------- LOGO UNI GEST ---------- */
+.unigest-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: #563923;
+}
+
+.unigest-logo-symbol {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #79563A, #3B2418);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F7EBDD;
+  box-shadow: 0 5px 13px rgba(59, 36, 24, 0.16);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.unigest-logo-symbol::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  transform: rotate(45deg);
+}
+
+.unigest-logo-symbol span {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  z-index: 1;
+}
+
+.unigest-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unigest-logo-text strong {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+  line-height: 1;
+}
+
+.unigest-logo-text small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #977653;
+}
+
+.unigest-logo:hover .unigest-logo-symbol {
+  transform: translateY(-2px);
+}
+
+.unigest-logo-light {
+  color: #F7EBDD;
+}
+
+.unigest-logo-light .unigest-logo-symbol {
+  background: linear-gradient(145deg, #A47B53, #79563A);
+  box-shadow: none;
+}
+
+.unigest-logo-light .unigest-logo-text small {
+  color: #D9C2A4;
+}
+
+.form-logo {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  z-index: 2;
+}
+
+.sidebar .unigest-logo {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .unigest-logo-symbol {
+    width: 42px;
+    height: 42px;
+  }
+
+  .unigest-logo-text strong {
+    font-size: 19px;
+  }
+
+  .unigest-logo-text small {
+    font-size: 7px;
+  }
+}
+
